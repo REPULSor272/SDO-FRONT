@@ -264,7 +264,7 @@ const RowBlocks = styled.div`
 const Page = styled.div`
   width: 100%;
   min-height: 100vh;
-  background-color: #fff;
+  background-color: var(--page, #fff);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -276,7 +276,8 @@ const Analytics = styled.section`
   max-width: 1150px;
   margin: 0 auto 60px;
   padding: 40px;
-  background-color: #E6F4CF;
+  background-color: var(--panel, #E6F4CF);
+  color: var(--text, #000);
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -299,7 +300,6 @@ const Analytics = styled.section`
 const AnalyticsTitle = styled.p`
   margin: 0;
   font-size: 18px;
-  color: #000;
 
   @media (max-width: 480px) {
     font-size: 16px;
@@ -314,7 +314,7 @@ const StatCards = styled.div`
 
 const StatCard = styled.div`
   flex: 1 1 240px;
-  background-color: #fff;
+  background-color: var(--page, #fff);
   border-radius: 10px;
   padding: 20px;
   display: flex;
@@ -337,13 +337,13 @@ const StatIcon = styled.div`
   align-items: center;
   justify-content: center;
   font-size: 44px;
-  color: #0f1220;
+  color: var(--link, #0f1220);
 
   ${({ $boxed }) =>
     $boxed &&
     `
-    background-color: #0f1220;
-    color: #fff;
+    background-color: var(--accent, #0f1220);
+    color: var(--text, #fff);
     border-radius: 10px;
     font-size: 26px;
   `}
@@ -352,20 +352,20 @@ const StatIcon = styled.div`
 const StatLabel = styled.p`
   margin: 0;
   font-size: 16px;
-  color: #000;
+  color: var(--text-secondary, #000);
 `;
 
 const StatValue = styled.p`
   margin: 4px 0 0;
   font-size: 26px;
   font-weight: 700;
-  color: #000;
 `;
 
 const Bar = styled.div`
   width: 100%;
   height: 12px;
-  background-color: #D9D9D9;
+  background-color: var(--chrome, #D9D9D9);
+  box-shadow: inset 0 0 0 1px var(--border, transparent);
   border-radius: 6px;
   overflow: hidden;
   ${({ $grow }) => $grow && "flex: 1;"}
@@ -374,13 +374,13 @@ const Bar = styled.div`
 const BarFill = styled.div`
   height: 100%;
   width: ${({ $value }) => Math.min(100, Math.max(0, $value || 0))}%;
-  background-color: #9BBF8C;
+  background-color: var(--success, #9BBF8C);
   border-radius: 6px;
   transition: width 0.4s ease;
 `;
 
 const SubjectsProgress = styled.div`
-  background-color: #fff;
+  background-color: var(--page, #fff);
   border-radius: 10px;
   padding: 20px;
   display: flex;
@@ -392,14 +392,13 @@ const SubjectsProgress = styled.div`
 const SubjectsProgressTitle = styled.p`
   margin: 0 0 4px;
   font-size: 16px;
-  color: #000;
 `;
 
 const SubjectRow = styled.div`
   display: flex;
   align-items: center;
   gap: 20px;
-  background-color: #F0F0F0;
+  background-color: var(--surface, #F0F0F0);
   border-radius: 7px;
   padding: 12px 20px;
   box-sizing: border-box;
@@ -414,7 +413,6 @@ const SubjectRow = styled.div`
 const SubjectName = styled.span`
   flex: 0 0 38%;
   font-size: 16px;
-  color: #000;
 
   @media (max-width: 768px) {
     flex: 1 1 100%;
@@ -427,7 +425,6 @@ const SubjectPercent = styled.span`
   text-align: right;
   font-size: 20px;
   font-weight: 700;
-  color: #000;
 
   @media (max-width: 480px) {
     font-size: 18px;
@@ -437,7 +434,7 @@ const SubjectPercent = styled.span`
 const EmptyText = styled.p`
   margin: 0;
   font-size: 15px;
-  color: #666;
+  color: var(--text-secondary, #666);
 `;
 
 export function StudentAnalytics({ stats }) {

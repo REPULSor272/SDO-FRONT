@@ -5,8 +5,6 @@ import Bread from "../BreadCrumbs";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import styled from "styled-components";
 import { IoLogOutOutline } from "react-icons/io5";
-import { useTheme } from "../ThemeContext";
-import logoDarkDesktop from "../../img/theme/logo-dark-desktop.png";
 
 const HeaderStyle = styled.header`
   width: 100%;
@@ -27,6 +25,10 @@ const HeaderWrapper = styled.div`
     height: 56px;
     width: auto;
     transition: height 0.3s ease;
+  }
+
+  :root[data-theme="dark"] & img {
+    filter: invert(1);
   }
 
   /* на ширине меньше контейнера страницы добавляем боковые отступы,
@@ -50,16 +52,6 @@ const HeaderWrapper = styled.div`
   @media (max-width: 570px) { img { height: 42px; } }
   @media (max-width: 480px) { img { height: 38px; } }
   @media (max-width: 400px) { img { height: 36px; } }
-
-  .logo-dark {
-    width: 232px;
-    height: 56px;
-    object-fit: contain;
-  }
-  @media (max-width: 600px) {
-    &:has(.logo-dark) { padding: 15px 24px; gap: 12px; }
-    .logo-dark { width: 138px; height: 50px; object-fit: contain; }
-  }
 `;
 
 const Nav = styled.nav`
@@ -221,7 +213,6 @@ const getPageConfig = (pathname) => {
 };
 
 const Header = ({ setIsLoggedIn, isLoggedIn }) => {
-  const { theme } = useTheme();
   const [userRole, setUserRole] = useState(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -259,9 +250,7 @@ const Header = ({ setIsLoggedIn, isLoggedIn }) => {
         <HeaderWrapper $maxWidth={config.maxWidth} $padding={config.padding}>
           <div>
             <Link to="/">
-              {theme === "dark" ? (
-                <img className="logo-dark" src={logoDarkDesktop} alt="Московский Политех" />
-              ) : <img src={logo} alt="Московский Политех" />}
+              <img src={logo} alt="Московский Политех" />
             </Link>
           </div>
           <Nav>

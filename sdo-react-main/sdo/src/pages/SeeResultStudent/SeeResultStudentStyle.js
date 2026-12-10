@@ -404,6 +404,19 @@ export const SolutionDetailTestBtnTextBtn = styled.h1`
     font-weight: 500;
     font-size: 14px;
     flex-shrink: 0;
+    background-color: var(--accent, #BECBEE);
+    color: white;
+    width: 181px;
+    height: 30px;
+    font-family: Montserrat;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 27px;
+    letter-spacing: 0%;
+    text-align: center;
+    border-radius:4px;
+    border:none;
+    cursor: pointer;
 `
 
 

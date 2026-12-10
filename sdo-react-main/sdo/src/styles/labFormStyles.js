@@ -108,7 +108,6 @@ export const UlMinBlock = styled.ul`
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: 5px 10px 0 0;
   margin: 0 0 10px 0;
   list-style: none;
 

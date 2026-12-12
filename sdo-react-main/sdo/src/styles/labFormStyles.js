@@ -492,3 +492,94 @@ export const TwoColumnRow = styled.div`
     gap: 12px;
   }
 `;
+
+export const Additional = styled.div`
+display: flex;
+gap: 24px;
+`
+
+export const AdditionalFiles = styled.div`
+width: 612px;
+border-radius: 8px;
+border: 1px solid #D9D9D9;
+padding: 24px;
+`
+
+export const AdditionalTextName = styled.div`
+height: 58px;
+width: 380px;
+
+h1{
+  font-family: Montserrat;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 27px;
+  letter-spacing: 0%;
+  margin: 0
+}
+
+h3 {
+  font-family: Montserrat;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 27px;
+  letter-spacing: 0%;
+  margin: 0
+}
+`
+export const AdditionalName = styled.div`
+position: relative;
+display: flex;
+`
+
+export const AdditionalNameBtn = styled.button`
+width: 130px;
+height: 40px;
+background-color:#DDE5F8;
+position: absolute;
+right: 0;
+border: none;
+font-family: Montserrat;
+font-weight: 600;
+font-size: 12px;
+line-height: 17px;
+letter-spacing: 0%;
+cursor: pointer;
+`
+
+export const FileAdditionalList = styled.ul`
+  display: flex;
+  flex-direction: column;    
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 2px;
+`
+
+export const FileAdditionalName = styled.li`
+  background-color: #D9D9D9;
+  height: 36px;
+  font-family: Montserrat;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 27px;
+  letter-spacing: 0%;
+  padding-left: 12px;
+  align-items: center;
+  display:flex;
+  position: relative;
+`
+
+export const FileAdditionalDel = styled.div`
+cursor: pointer
+`
+
+export const FileAdditionalSize = styled.div`
+
+`
+
+export const FileAdditional = styled.div`
+display:flex;
+position: absolute;
+right: 12px;
+`

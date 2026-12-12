@@ -15,6 +15,16 @@ import {
   FormSelect,
   Notification,
   TwoColumnRow,
+  Additional,
+  AdditionalFiles,
+  AdditionalTextName,
+  AdditionalName,
+  FileAdditionalName,
+  FileAdditionalList,
+  AdditionalNameBtn,
+  FileAdditionalDel,
+  FileAdditionalSize,
+  FileAdditional
 } from "../../styles/labFormStyles";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -50,8 +60,10 @@ const PrepodRedLab = () => {
   const [newTest, setNewTest] = useState({ inp: "", out: "" });
   const [bulkTestsText, setBulkTestsText] = useState("");
   const fileInputRef = useRef(null);
+  const fileAdditionalRef = useRef(null);
   const descriptionRef = useRef(null);
   const [loading, setLoading] = useState(true);
+  const [files, setFiles] = useState([])
 
   const [maxVariables, setMaxVariables] = useState("");
   const [codeLength, setCodeLength] = useState("");
@@ -62,6 +74,7 @@ const PrepodRedLab = () => {
   const [responseMessage, setResponseMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
+  const [isHovered, setIsHovered] = useState(null)
 
   const autoResizeTextarea = (element) => {
     if (!element) return;
@@ -202,6 +215,15 @@ const PrepodRedLab = () => {
     return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
   };
 
+  const parseSize = (size) => {
+    let newSize = parseInt(size) / 1024
+    if (newSize > 1024){
+      newSize = newSize / 1024
+      return newSize.toFixed(2) + ' мб'
+    }
+    return newSize.toFixed(2) + ' кб'
+  }
+
   const handleSave = async () => {
     if (!labTitle.trim()) {
       setResponseMessage("Введите название!");
@@ -260,6 +282,11 @@ const PrepodRedLab = () => {
   };
 
   if (loading) return <div style={{ padding: 50, textAlign: "center" }}>Загрузка...</div>;
+
+  const handleAdditionalClick = () => {
+    fileAdditionalRef.current.click();
+};
+
 
   return (
     <>
@@ -322,6 +349,41 @@ const PrepodRedLab = () => {
               </div>
             </List>
           </TwoColumnRow>
+
+          <Additional>
+            <AdditionalFiles>
+              <AdditionalName>
+                  <AdditionalTextName>
+                    <h1>Исходные файлы</h1>
+                    <h3>Материалы задания, отдельно от тестов и решений.</h3>
+                  </AdditionalTextName>
+                  <AdditionalNameBtn onClick={handleAdditionalClick}>Добавить</AdditionalNameBtn>
+                  <input type='file'
+                   ref={fileAdditionalRef} 
+                   multiple 
+                   hidden 
+                  onChange={(e) => {
+                    const newFiles = Array.from(e.target.files);
+                    setFiles([...files, ...newFiles])
+                    console.log(files)
+                  }}/>
+              </AdditionalName>
+              <FileAdditionalList>
+                  {files.map((file,index) => (<FileAdditionalName 
+                  key={index}
+                  onMouseEnter={() => setIsHovered(index)}
+                  onMouseLeave={() => setIsHovered(null)}>{file.name}
+                    <FileAdditional>
+                      <FileAdditionalSize>{parseSize(file.size)}</FileAdditionalSize>
+                      {isHovered === index && 
+                      <><span>•</span>
+                      <FileAdditionalDel onClick={() => setFiles(prev => prev.toSpliced(index, 1))}>Удалить</FileAdditionalDel></>}
+                    </FileAdditional>
+              </FileAdditionalName>))}
+              </FileAdditionalList>
+            </AdditionalFiles>
+            <AdditionalFiles>Тут будет выбор библиотек</AdditionalFiles>
+          </Additional>
 
           <BigBlock $BigFon $BigHeight $GapForm>
             <div className="block__one">

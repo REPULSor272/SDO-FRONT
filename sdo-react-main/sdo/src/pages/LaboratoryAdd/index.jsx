@@ -27,6 +27,7 @@ import {
   FileAdditional
 } from "../../styles/labFormStyles";
 import { useNavigate } from "react-router-dom";
+import LibrariesPicker from "./LibrariesPicker";
 import axios from "axios";
 import { IoIosClose } from "react-icons/io";
 import { IoFolderOpenOutline, IoCloudUploadOutline } from "react-icons/io5";
@@ -66,6 +67,9 @@ const LaboratoryAdd = () => {
   const [attemptsCount, setAttemptsCount] = useState("");
   const [speedLimit, setSpeedLimit] = useState("");
   const [memoryLimit, setMemoryLimit] = useState("");
+  const [allowedLibs, setAllowedLibs] = useState([]);
+  const [libCatalog, setLibCatalog] = useState([]);
+  const [libsError, setLibsError] = useState("");
 
   const [responseMessage, setResponseMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
@@ -92,8 +96,19 @@ const LaboratoryAdd = () => {
       }
     };
 
+    const fetchLibs = async () => {
+      try {
+        const res = await api.get("/libs");
+        setLibCatalog(res.data);
+      } catch (err) {
+        console.error("Ошибка загрузки каталога библиотек:", err);
+        setLibsError("Не удалось загрузить каталог библиотек. Проверьте, что сервис проверки кода запущен.");
+      }
+    };
+
     fetchGroups();
     fetchSubjects();
+    fetchLibs();
   }, []);
 
   useEffect(() => {
@@ -226,6 +241,7 @@ const LaboratoryAdd = () => {
         max_execution_time_sec: parseOptionalPositiveFloat(speedLimit),
         max_memory_mb: parseOptionalPositiveFloat(memoryLimit),
         max_variables: parseOptionalPositiveInt(maxVariables),
+        allowed_libs: allowedLibs,
       },
     };
 
@@ -320,7 +336,7 @@ const LaboratoryAdd = () => {
                     <h1>Исходные файлы</h1>
                     <h3>Материалы задания, отдельно от тестов и решений.</h3>
                   </AdditionalTextName>
-                  <AdditionalNameBtn onClick={handleAdditionalClick}>Добавить</AdditionalNameBtn>
+                  <AdditionalNameBtn type="button" onClick={handleAdditionalClick}>Добавить</AdditionalNameBtn>
                   <input type='file'
                    ref={fileAdditionalRef} 
                    multiple 
@@ -482,6 +498,13 @@ const LaboratoryAdd = () => {
               />
             </RestrictionRoom>
           </RestrictionsBlock>
+
+          <LibrariesPicker
+            catalog={libCatalog}
+            selected={allowedLibs}
+            onChange={setAllowedLibs}
+            error={libsError}
+          />
 
           {/* ЭТАЖ 6: Кнопка */}
           <div className="block__button">

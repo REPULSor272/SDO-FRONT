@@ -27,6 +27,7 @@ import {
   FileAdditional
 } from "../../styles/labFormStyles";
 import { useParams, useNavigate } from "react-router-dom";
+import LibrariesPicker from "../LaboratoryAdd/LibrariesPicker";
 import axios from "axios";
 import { IoIosClose } from "react-icons/io";
 import { IoFolderOpenOutline, IoCloudUploadOutline } from "react-icons/io5";
@@ -70,6 +71,9 @@ const PrepodRedLab = () => {
   const [attemptsCount, setAttemptsCount] = useState("");
   const [speedLimit, setSpeedLimit] = useState("");
   const [memoryLimit, setMemoryLimit] = useState("");
+  const [allowedLibs, setAllowedLibs] = useState([]);
+  const [libCatalog, setLibCatalog] = useState([]);
+  const [libsError, setLibsError] = useState("");
 
   const [responseMessage, setResponseMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
@@ -101,8 +105,19 @@ const PrepodRedLab = () => {
       }
     };
 
+    const fetchLibs = async () => {
+      try {
+        const res = await api.get("/libs");
+        setLibCatalog(res.data);
+      } catch (err) {
+        console.error("Ошибка загрузки каталога библиотек:", err);
+        setLibsError("Не удалось загрузить каталог библиотек. Проверьте, что сервис проверки кода запущен.");
+      }
+    };
+
     fetchGroups();
     fetchSubjects();
+    fetchLibs();
   }, []);
 
   useEffect(() => {
@@ -120,6 +135,7 @@ const PrepodRedLab = () => {
         setSpeedLimit(lab.max_execution_time_sec != null ? String(lab.max_execution_time_sec) : "");
         setMemoryLimit(lab.max_memory_mb != null ? String(lab.max_memory_mb) : "");
         setMaxVariables(lab.max_variables != null ? String(lab.max_variables) : "");
+        setAllowedLibs(Array.isArray(lab.allowed_libs) ? lab.allowed_libs : []);
         setLoading(false);
       } catch (err) {
         console.error(err);
@@ -265,6 +281,7 @@ const PrepodRedLab = () => {
         max_execution_time_sec: parseOptionalPositiveFloat(speedLimit),
         max_memory_mb: parseOptionalPositiveFloat(memoryLimit),
         max_variables: parseOptionalPositiveInt(maxVariables),
+        allowed_libs: allowedLibs,
       },
     };
 
@@ -357,7 +374,7 @@ const PrepodRedLab = () => {
                     <h1>Исходные файлы</h1>
                     <h3>Материалы задания, отдельно от тестов и решений.</h3>
                   </AdditionalTextName>
-                  <AdditionalNameBtn onClick={handleAdditionalClick}>Добавить</AdditionalNameBtn>
+                  <AdditionalNameBtn type="button" onClick={handleAdditionalClick}>Добавить</AdditionalNameBtn>
                   <input type='file'
                    ref={fileAdditionalRef} 
                    multiple 
@@ -520,6 +537,13 @@ const PrepodRedLab = () => {
               />
             </RestrictionRoom>
           </RestrictionsBlock>
+
+          <LibrariesPicker
+            catalog={libCatalog}
+            selected={allowedLibs}
+            onChange={setAllowedLibs}
+            error={libsError}
+          />
 
           <div className="block__button">
             <button className="block__end" type="button" onClick={handleSave}>

@@ -552,10 +552,12 @@ const LabaStud = () => {
   }
 
   const hasVariablesLimit = task.max_variables != null;
+  const allowedLibs = Array.isArray(task.allowed_libs) ? task.allowed_libs : [];
+  const hasLibs = allowedLibs.length > 0;
   const hasCodeLengthLimit = task.max_code_length != null;
   const hasSpeedLimit = task.max_execution_time_sec != null;
   const hasMemoryLimit = task.max_memory_mb != null;
-  const hasLimits = hasVariablesLimit || hasCodeLengthLimit || hasSpeedLimit || hasMemoryLimit;
+  const hasLimits = hasVariablesLimit || hasCodeLengthLimit || hasSpeedLimit || hasMemoryLimit || hasLibs;
 
   return (
     <Container>
@@ -595,6 +597,11 @@ const LabaStud = () => {
           {hasMemoryLimit && (
             <SolutionMetaText>
               <strong>Используемая память:</strong> не более {task.max_memory_mb} МБ
+            </SolutionMetaText>
+          )}
+          {hasLibs && (
+            <SolutionMetaText>
+              <strong>Разрешённые библиотеки:</strong> {allowedLibs.join(", ")}
             </SolutionMetaText>
           )}
         </BlockLimits>

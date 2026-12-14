@@ -5,14 +5,7 @@ import { dowlandLastCode } from "../../api/file-api"
 
 const SolutionResult = ({id, index, code, testResult, task_id, student_id}) => {
 
-    //функция, которая форматирует выходные данные пользователя при какой то ошибке.
-    const formatError = (str) => {
-        if (!str) return "-"
-
-        if (str.includes("invalid syntax")){
-            return "invalid syntax"
-        }
-    }
+    
 
     const [seeDetails, setSeeDetails] = useState(false)
     const [seeCode, setSeeCode] = useState(false)
@@ -87,7 +80,7 @@ const SolutionResult = ({id, index, code, testResult, task_id, student_id}) => {
                     </S.SolutionDetailsBlock>
                     <S.SolutionDetailsBlock>
                         <S.SolutionDetailsResultText>Выходные данные пользователя</S.SolutionDetailsResultText>
-                        <S.SolutionDetailsResultInfo>{formatError(testResult?.user_output)}</S.SolutionDetailsResultInfo>
+                        <S.SolutionDetailsResultInfo>{testResult?.user_output}</S.SolutionDetailsResultInfo>
                     </S.SolutionDetailsBlock>
                     </>)}
                 </S.SolutionDetailsResult>
